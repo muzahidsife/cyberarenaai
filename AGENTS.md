@@ -8,3 +8,10 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Use TanStack Start file routes for every screen and a shared root CyberShell so training progress survives navigation.
+- Keep deterministic training content and sandbox-only command parsing in a browser-safe game engine; no terminal command reaches the host or an external network.
+- Store signed-in progress in Cloud with owner-scoped RLS; unsigned guests keep in-memory progress only for their visit.
+- Optional OpenAI coaching uses an authenticated server function and server-held credentials; built-in hints never depend on AI availability.
+- Coaching has a basic process-local per-user hourly cap, not a distributed quota, because no standard backend limiter exists.
