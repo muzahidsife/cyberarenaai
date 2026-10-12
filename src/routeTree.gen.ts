@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as ArenaIndexRouteImport } from './routes/arena/index'
+import { Route as ArenaIdRouteImport } from './routes/arena/$id'
+import { Route as SimulationsIndexRouteImport } from './routes/simulations/index'
+import { Route as SimulationsIdRouteImport } from './routes/simulations/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +26,86 @@ const ProgressRoute = ProgressRouteImport.update({
   path: '/progress',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArenaIndexRoute = ArenaIndexRouteImport.update({
+  id: '/arena/',
+  path: '/arena/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArenaIdRoute = ArenaIdRouteImport.update({
+  id: '/arena/$id',
+  path: '/arena/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimulationsIndexRoute = SimulationsIndexRouteImport.update({
+  id: '/simulations/',
+  path: '/simulations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimulationsIdRoute = SimulationsIdRouteImport.update({
+  id: '/simulations/$id',
+  path: '/simulations/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/progress': typeof ProgressRoute
+  '/arena/$id': typeof ArenaIdRoute
+  '/simulations/$id': typeof SimulationsIdRoute
+  '/arena/': typeof ArenaIndexRoute
+  '/simulations/': typeof SimulationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/progress': typeof ProgressRoute
+  '/arena/$id': typeof ArenaIdRoute
+  '/simulations/$id': typeof SimulationsIdRoute
+  '/arena': typeof ArenaIndexRoute
+  '/simulations': typeof SimulationsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/progress': typeof ProgressRoute
+  '/arena/$id': typeof ArenaIdRoute
+  '/simulations/$id': typeof SimulationsIdRoute
+  '/arena/': typeof ArenaIndexRoute
+  '/simulations/': typeof SimulationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/progress'
+  fullPaths:
+    | '/'
+    | '/progress'
+    | '/arena/$id'
+    | '/simulations/$id'
+    | '/arena/'
+    | '/simulations/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/progress'
-  id: '__root__' | '/' | '/progress'
+  to:
+    | '/'
+    | '/progress'
+    | '/arena/$id'
+    | '/simulations/$id'
+    | '/arena'
+    | '/simulations'
+  id:
+    | '__root__'
+    | '/'
+    | '/progress'
+    | '/arena/$id'
+    | '/simulations/$id'
+    | '/arena/'
+    | '/simulations/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProgressRoute: typeof ProgressRoute
+  ArenaIdRoute: typeof ArenaIdRoute
+  SimulationsIdRoute: typeof SimulationsIdRoute
+  ArenaIndexRoute: typeof ArenaIndexRoute
+  SimulationsIndexRoute: typeof SimulationsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +124,44 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgressRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/arena/': {
+      id: '/arena/'
+      path: '/arena'
+      fullPath: '/arena/'
+      preLoaderRoute: typeof ArenaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/arena/$id': {
+      id: '/arena/$id'
+      path: '/arena/$id'
+      fullPath: '/arena/$id'
+      preLoaderRoute: typeof ArenaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulations/': {
+      id: '/simulations/'
+      path: '/simulations'
+      fullPath: '/simulations/'
+      preLoaderRoute: typeof SimulationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulations/$id': {
+      id: '/simulations/$id'
+      path: '/simulations/$id'
+      fullPath: '/simulations/$id'
+      preLoaderRoute: typeof SimulationsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProgressRoute: ProgressRoute,
+  ArenaIdRoute: ArenaIdRoute,
+  SimulationsIdRoute: SimulationsIdRoute,
+  ArenaIndexRoute: ArenaIndexRoute,
+  SimulationsIndexRoute: SimulationsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
