@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture
+- Display learning activity from existing completion records on its own file route; never substitute generated sample activity for real user progress.
 - Reuse the themed glass-folder UI for mission selection; keep its artwork browser-painted and its styling in the global design system so SSR and page themes stay consistent.
 - Use TanStack Start file routes for every screen and a shared root CyberShell so training progress survives navigation.
 - Keep deterministic training content and sandbox-only command parsing in a browser-safe game engine; no terminal command reaches the host or an external network.
