@@ -170,10 +170,10 @@ export function hexToRgb(hex: string): [number, number, number] {
     context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(hex.slice(4, -1)).trim()
     context.fillRect(0, 0, 1, 1)
     const pixel = context.getImageData(0, 0, 1, 1).data
-    return [pixel[0], pixel[1], pixel[2]]
+    return [pixel[0] ?? 0, pixel[1] ?? 0, pixel[2] ?? 0]
   }
   let h = hex.trim().replace(/^#/, "")
-  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]
+  if (h.length === 3) h = h.charAt(0).repeat(2) + h.charAt(1).repeat(2) + h.charAt(2).repeat(2)
   const n = /^[0-9a-f]{6}$/i.test(h) ? parseInt(h, 16) : 0x808080
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
 }
@@ -198,6 +198,10 @@ export function hashString(s: string): number {
 }
 
 /** Seeded gradient noise, summed into fractal octaves with a rotation between each. */
+function readNumber(values: ArrayLike<number>, index: number): number {
+  return values[index] ?? 0
+}
+
 function makeFbm(seed: number): (x: number, y: number, octaves: number) => number {
   const r = rng(seed)
   const perm = new Uint8Array(512)
@@ -206,11 +210,11 @@ function makeFbm(seed: number): (x: number, y: number, octaves: number) => numbe
   for (let i = 0; i < 256; i++) p.push(i)
   for (let i = 255; i > 0; i--) {
     const j = Math.floor(r() * (i + 1))
-    const t = p[i]
-    p[i] = p[j]
+    const t = readNumber(p, i)
+    p[i] = readNumber(p, j)
     p[j] = t
   }
-  for (let i = 0; i < 512; i++) perm[i] = p[i & 255]
+  for (let i = 0; i < 512; i++) perm[i] = readNumber(p, i & 255)
   for (let i = 0; i < 256; i++) {
     const a = r() * Math.PI * 2
     grad[i * 2] = Math.cos(a)
@@ -223,14 +227,14 @@ function makeFbm(seed: number): (x: number, y: number, octaves: number) => numbe
     const yf = y - yi
     const X = xi & 255
     const Y = yi & 255
-    const h00 = perm[X + perm[Y]] * 2
-    const h10 = perm[X + 1 + perm[Y]] * 2
-    const h01 = perm[X + perm[Y + 1]] * 2
-    const h11 = perm[X + 1 + perm[Y + 1]] * 2
-    const d00 = grad[h00] * xf + grad[h00 + 1] * yf
-    const d10 = grad[h10] * (xf - 1) + grad[h10 + 1] * yf
-    const d01 = grad[h01] * xf + grad[h01 + 1] * (yf - 1)
-    const d11 = grad[h11] * (xf - 1) + grad[h11 + 1] * (yf - 1)
+    const h00 = readNumber(perm, X + readNumber(perm, Y)) * 2
+    const h10 = readNumber(perm, X + 1 + readNumber(perm, Y)) * 2
+    const h01 = readNumber(perm, X + readNumber(perm, Y + 1)) * 2
+    const h11 = readNumber(perm, X + 1 + readNumber(perm, Y + 1)) * 2
+    const d00 = readNumber(grad, h00) * xf + readNumber(grad, h00 + 1) * yf
+    const d10 = readNumber(grad, h10) * (xf - 1) + readNumber(grad, h10 + 1) * yf
+    const d01 = readNumber(grad, h01) * xf + readNumber(grad, h01 + 1) * (yf - 1)
+    const d11 = readNumber(grad, h11) * (xf - 1) + readNumber(grad, h11 + 1) * (yf - 1)
     const u = xf * xf * xf * (xf * (xf * 6 - 15) + 10)
     const v = yf * yf * yf * (yf * (yf * 6 - 15) + 10)
     return d00 + u * (d10 - d00) + v * (d01 - d00 + u * (d11 - d01 - d10 + d00))
@@ -328,18 +332,18 @@ export function createArtJob(width: number, height: number, recipe: ArtRecipe, s
       const r = gy * gw
       for (let x = 0; x < w; x++) {
         const c = (x >> 1) + 1
-        T[gy * w + x] = x & 1 ? cr(G[r + c - 1], G[r + c], G[r + c + 1], G[r + c + 2]) : G[r + c]
+        T[gy * w + x] = x & 1 ? cr(readNumber(G, r + c - 1), readNumber(G, r + c), readNumber(G, r + c + 1), readNumber(G, r + c + 2)) : readNumber(G, r + c)
       }
     }
     for (let y = 0; y < h; y++) {
       const c = (y >> 1) + 1
       for (let x = 0; x < w; x++) {
         F[y * w + x] =
-          y & 1 ? cr(T[(c - 1) * w + x], T[c * w + x], T[(c + 1) * w + x], T[(c + 2) * w + x]) : T[c * w + x]
+          y & 1 ? cr(readNumber(T, (c - 1) * w + x), readNumber(T, c * w + x), readNumber(T, (c + 1) * w + x), readNumber(T, (c + 2) * w + x)) : readNumber(T, c * w + x)
         const gx = (x >> 1) + 1
-        const q0 = GQ[c * gw + gx]
-        const qx = x & 1 ? (q0 + GQ[c * gw + gx + 1]) / 2 : q0
-        const q1 = y & 1 ? (x & 1 ? (GQ[(c + 1) * gw + gx] + GQ[(c + 1) * gw + gx + 1]) / 2 : GQ[(c + 1) * gw + gx]) : qx
+        const q0 = readNumber(GQ, c * gw + gx)
+        const qx = x & 1 ? (q0 + readNumber(GQ, c * gw + gx + 1)) / 2 : q0
+        const q1 = y & 1 ? (x & 1 ? (readNumber(GQ, (c + 1) * gw + gx) + readNumber(GQ, (c + 1) * gw + gx + 1)) / 2 : readNumber(GQ, (c + 1) * gw + gx)) : qx
         Q[y * w + x] = (qx + q1) / 2
       }
     }
@@ -349,10 +353,10 @@ export function createArtJob(width: number, height: number, recipe: ArtRecipe, s
     // percentiles from a sample, not a full sort: cheap and just as stable
     const sample: number[] = []
     const stride = Math.max(1, Math.floor(F.length / 4096))
-    for (let i = 0; i < F.length; i += stride) sample.push(F[i])
+    for (let i = 0; i < F.length; i += stride) sample.push(readNumber(F, i))
     sample.sort((a, b) => a - b)
-    const lo = sample[Math.floor(sample.length * 0.02)]
-    const hi = sample[Math.floor(sample.length * 0.98)]
+    const lo = readNumber(sample, Math.floor(sample.length * 0.02))
+    const hi = readNumber(sample, Math.floor(sample.length * 0.98))
     const k = 1 / (hi - lo || 1)
     const lx = -0.55
     const ly = -0.65
@@ -361,21 +365,22 @@ export function createArtJob(width: number, height: number, recipe: ArtRecipe, s
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
         const i = y * w + x
-        let t = (F[i] - lo) * k
+        let t = (readNumber(F, i) - lo) * k
         t = t < 0 ? 0 : t > 1 ? 1 : t
         let j = 1
-        while (j < stops.length - 1 && stops[j].t < t) j++
+        while (j < stops.length - 1 && (stops[j]?.t ?? 1) < t) j++
         const a = stops[j - 1]
         const b = stops[j]
+        if (!a || !b) continue
         let f = (t - a.t) / (b.t - a.t || 1)
         f = f < 0 ? 0 : f > 1 ? 1 : f
         f = f * f * (3 - 2 * f)
-        const gx = (F[x < w - 1 ? i + 1 : i] - F[x > 0 ? i - 1 : i]) * slope
-        const gy = (F[y < h - 1 ? i + w : i] - F[y > 0 ? i - w : i]) * slope
+        const gx = (readNumber(F, x < w - 1 ? i + 1 : i) - readNumber(F, x > 0 ? i - 1 : i)) * slope
+        const gy = (readNumber(F, y < h - 1 ? i + w : i) - readNumber(F, y > 0 ? i - w : i)) * slope
         const nd = (-gx * lx - gy * ly + lz) / Math.sqrt(gx * gx + gy * gy + 1)
         const spec = Math.pow(nd > 0 ? nd : 0, 24) * gloss * 255
-        const silk = 1 + 0.035 * Math.sin(t * 150 + Q[i] * 24)
-        const vein = veins * Math.max(0, 1 - Math.abs(Q[i] - 0.42) * 14) * 0.6
+        const silk = 1 + 0.035 * Math.sin(t * 150 + readNumber(Q, i) * 24)
+        const vein = veins * Math.max(0, 1 - Math.abs(readNumber(Q, i) - 0.42) * 14) * 0.6
         const lit = (0.82 + 0.28 * nd) * silk * (1 - vein)
         pixels[i * 4] = (a.c[0] + (b.c[0] - a.c[0]) * f) * lit + spec
         pixels[i * 4 + 1] = (a.c[1] + (b.c[1] - a.c[1]) * f) * lit + spec
@@ -422,6 +427,7 @@ function pump() {
     const until = performance.now() + 7
     while (queue.length && performance.now() < until) {
       const head = queue[0]
+      if (!head) break
       if (head.job.step(4)) {
         queue.shift()
         const c = document.createElement("canvas")
@@ -445,7 +451,7 @@ function paint(recipe: ArtRecipe, seed: number, w: number, h: number, priority: 
     p = new Promise<Painted>((done) => {
       // never jump the job already in progress
       let at = queue.length
-      while (at > 1 && queue[at - 1].priority > priority) at--
+      while (at > 1 && (queue[at - 1]?.priority ?? priority) > priority) at--
       queue.splice(at, 0, { job: createArtJob(w, h, recipe, seed), priority, done })
       pump()
     })
@@ -797,7 +803,7 @@ export default function GlassFolder({
           {/* the contents: after the glass in tab order, beneath it on screen */}
           <div ref={filesRef} className="gf-files" role="list" aria-label={label + " contents"}>
             {visible.map((file, v) => {
-              const id = ids.current[start + v]
+              const id = ids.current[start + v] ?? start + v
               const slot = fanSlot(v, visible.length)
               const jitter = rng(hashString(file.name) + id)
               const picture = !!(file.art || file.image)
