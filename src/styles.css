@@ -161,3 +161,545 @@ body { background: linear-gradient(130deg, var(--canvas-top), var(--canvas-botto
  .hero-cta .arrow-disc { width:27px; height:27px; }
 }
 @media(prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
+
+/* Supplied glass-folder artwork and frosted-surface tokens. */
+:root {
+ --folder-color-1: oklch(0.19212 0.00399 286.018 / 1);
+ --folder-color-2: oklch(0.19212 0.00399 286.018 / 0.55);
+ --folder-color-3: oklch(0.97071 0.00265 286.350 / 1);
+ --folder-color-4: oklch(0.97071 0.00265 286.350 / 0.58);
+ --folder-color-5: oklch(0.18288 0.01273 270.631 / 0.34);
+ --folder-color-6: oklch(0.00000 0.00000 0.000 / 0.62);
+ --folder-color-7: oklch(0.96443 0.00133 286.375 / 1);
+ --folder-color-8: oklch(0.91669 0.00403 286.320 / 1);
+ --folder-color-9: oklch(0.28661 0.00723 285.935 / 1);
+ --folder-color-10: oklch(0.18309 0.00404 285.994 / 1);
+ --folder-color-11: oklch(1.00000 0.00000 89.876 / 0.22);
+ --folder-color-12: oklch(1.00000 0.00000 89.876 / 0.0);
+ --folder-color-13: oklch(1.00000 0.00000 89.876 / 0.16);
+ --folder-color-14: oklch(1.00000 0.00000 89.876 / 0.45);
+ --folder-color-15: oklch(1.00000 0.00000 89.876 / 1);
+ --folder-color-16: oklch(0.96059 0.00265 106.449 / 1);
+ --folder-color-17: oklch(1.00000 0.00000 89.876 / 0.9);
+ --folder-color-18: oklch(0.00000 0.00000 0.000 / 0.1);
+ --folder-color-19: oklch(0.15636 0.01743 273.397 / 0.28);
+ --folder-color-20: oklch(0.29471 0.00718 285.951 / 1);
+ --folder-color-21: oklch(0.22771 0.00574 285.935 / 1);
+ --folder-color-22: oklch(1.00000 0.00000 89.876 / 0.14);
+ --folder-color-23: oklch(1.00000 0.00000 89.876 / 0.08);
+ --folder-color-24: oklch(0.00000 0.00000 0.000 / 0.7);
+ --folder-color-25: oklch(0.21907 0.00580 285.911 / 1);
+ --folder-color-26: oklch(0.15636 0.01743 273.397 / 0.42);
+ --folder-color-27: oklch(0.65783 0.18220 260.738 / 1);
+ --folder-color-28: oklch(0.00000 0.00000 0.000 / 0.42);
+ --folder-color-29: oklch(0.00000 0.00000 0.000 / 0.0);
+ --folder-color-30: oklch(1.00000 0.00000 89.876 / 0.2);
+ --folder-color-31: oklch(0.21033 0.00586 285.885 / 1);
+ --folder-color-32: oklch(0.21033 0.00586 285.885 / 0.5);
+ --folder-color-33: oklch(0.98510 0.00000 89.876 / 1);
+ --folder-color-34: oklch(0.98510 0.00000 89.876 / 0.66);
+ --folder-color-35: oklch(0.21033 0.00586 285.885 / 0.08);
+ --folder-color-36: oklch(0.21033 0.00586 285.885 / 0.14);
+ --folder-color-37: oklch(1.00000 0.00000 89.876 / 0.5);
+ --folder-color-38: oklch(0.99107 0.00000 89.876 / 0.93);
+ --folder-color-39: oklch(0.18309 0.00404 285.994 / 0.18);
+ --folder-color-40: oklch(0.16467 0.00415 285.935 / 0.62);
+ --folder-color-41: oklch(0.13545 0.00466 285.762 / 0.94);
+ --folder-color-42: oklch(1.00000 0.00000 89.876 / 1);
+ --folder-color-43: oklch(0.35035 0.00859 285.948 / 1);
+ --folder-color-44: oklch(0.11563 0.00322 285.885 / 1);
+ --folder-color-45: oklch(0.00000 0.00000 0.000 / 0.75);
+ --folder-color-46: oklch(0.00000 0.00000 0.000 / 0.55);
+ --folder-color-47: oklch(0.00000 0.00000 0.000 / 0.35);
+ --folder-color-48: oklch(0.17853 0.00407 285.981 / 1);
+ --folder-color-49: oklch(0.94366 0.00267 286.349 / 1);
+ --folder-color-50: oklch(0.86495 0.00546 286.285 / 1);
+ --folder-color-51: oklch(0.00000 0.00000 0.000 / 0.14);
+ --folder-color-52: oklch(0.00000 0.00000 0.000 / 0.4);
+ --folder-color-53: oklch(1.00000 0.00000 89.876 / 0.92);
+ --folder-color-54: oklch(0.91394 0.00539 286.293 / 0.82);
+ --folder-color-55: oklch(0.00000 0.00000 0.000 / 0.06);
+ --folder-color-56: oklch(0.00000 0.00000 0.000 / 0.16);
+ --folder-color-57: oklch(0.00000 0.00000 0.000 / 0.3);
+ --folder-color-58: oklch(1.00000 0.00000 89.876 / 0.06);
+ --folder-color-59: oklch(1.00000 0.00000 89.876 / 0.1);
+ --folder-color-60: oklch(0.00000 0.00000 0.000 / 0.6);
+ --folder-color-61: oklch(0.99135 0.00132 286.376 / 0.72);
+ --folder-color-62: oklch(0.15636 0.01743 273.397 / 0.4);
+ --folder-color-63: oklch(0.23672 0.00759 285.806 / 0.72);
+ --folder-color-64: oklch(0.00000 0.00000 0.000 / 0.8);
+ --folder-color-65: oklch(0.96743 0.00133 286.375 / 1);
+ --folder-color-66: oklch(0.21033 0.00586 285.885 / 0.07);
+ --folder-color-67: oklch(1.00000 0.00000 89.876 / 0.09);
+ --folder-color-68: oklch(0.57583 0.20883 29.482 / 1);
+ --folder-color-69: oklch(0.70938 0.18314 27.670 / 1);
+ --folder-color-70: oklch(0.95435 0.00966 72.661 / 1);
+ --folder-color-71: oklch(0.84515 0.04691 34.738 / 1);
+ --folder-color-72: oklch(0.56052 0.16341 25.674 / 1);
+ --folder-color-73: oklch(0.25467 0.02820 326.366 / 1);
+ --folder-color-74: oklch(0.34520 0.07138 259.512 / 1);
+ --folder-color-75: oklch(0.66371 0.07805 250.830 / 1);
+ --folder-color-76: oklch(0.94209 0.01277 244.258 / 1);
+ --folder-color-77: oklch(0.13864 0.00773 255.503 / 1);
+ --folder-color-78: oklch(0.25427 0.02427 228.850 / 1);
+ --folder-color-79: oklch(0.46308 0.04188 216.245 / 1);
+ --folder-color-80: oklch(0.19948 0.01047 356.053 / 1);
+ --folder-color-81: oklch(0.46638 0.16765 28.428 / 1);
+ --folder-color-82: oklch(0.64003 0.20650 32.755 / 1);
+ --folder-color-83: oklch(0.75335 0.15463 41.643 / 1);
+ --folder-color-84: oklch(0.16859 0.02608 306.704 / 1);
+ --folder-color-85: oklch(0.32272 0.07336 308.168 / 1);
+ --folder-color-86: oklch(0.58358 0.08218 316.683 / 1);
+ --folder-color-87: oklch(0.24393 0.03186 343.601 / 1);
+ --folder-color-88: oklch(0.55188 0.13748 38.619 / 1);
+ --folder-color-89: oklch(0.80184 0.08504 54.392 / 1);
+ --folder-color-90: oklch(0.93853 0.03542 68.740 / 1);
+ --folder-color-91: oklch(0.97893 0.00287 264.542 / 1);
+ --folder-color-92: oklch(0.90830 0.01462 244.729 / 1);
+ --folder-color-93: oklch(0.76008 0.03589 245.595 / 1);
+ --folder-color-94: oklch(0.94374 0.00862 247.917 / 1);
+ --folder-color-95: oklch(0.83468 0.02450 244.188 / 1);
+ --folder-color-96: oklch(0.14340 0.00978 153.544 / 1);
+ --folder-color-97: oklch(0.28467 0.03859 161.737 / 1);
+ --folder-color-98: oklch(0.53858 0.06923 151.606 / 1);
+ --folder-color-99: oklch(0.20248 0.01319 135.165 / 1);
+ --folder-color-100: oklch(0.63207 0.10130 83.614 / 1);
+ --folder-color-101: oklch(0.86030 0.09549 90.368 / 1);
+ --folder-color-102: oklch(0.96289 0.03886 94.282 / 1);
+ --folder-color-103: oklch(0.17764 0.00000 89.876 / 1);
+ --folder-color-104: oklch(0.94912 0.00000 89.876 / 1);
+}
+.gf-root {
+  --gf-px: 0;
+  --gf-py: 0;
+  --gf-ease: cubic-bezier(.2, .8, .2, 1);
+  --gf-spring: cubic-bezier(.34, 1.36, .5, 1);
+  --gf-hinge: 0deg;
+  --gf-lift: 42px;
+  --gf-spread: 0px;
+  --gf-fan: 0deg;
+  --gf-stack: 15px;
+  --gf-ink: var(--folder-color-1);
+  --gf-ink-soft: var(--folder-color-2);
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  aspect-ratio: 340 / 326;
+  min-width: 0;
+  flex: none;
+  vertical-align: top;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+.gf-root[data-tone="dark"] { --gf-ink: var(--folder-color-3); --gf-ink-soft: var(--folder-color-4); }
+.gf-root:hover, .gf-root:focus-within { --gf-hinge: -11deg; --gf-lift: -34px; --gf-spread: 8px; --gf-fan: 1.4deg; --gf-stack: 10px; }
+.gf-root[data-open] { --gf-hinge: -24deg; --gf-lift: -96px; --gf-spread: 40px; --gf-fan: 5deg; --gf-stack: 30px; }
+
+.gf-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 272px;
+  transform-origin: 0 0;
+}
+.gf-tilt {
+  position: absolute;
+  inset: 0;
+  transform: perspective(1400px) rotateX(calc(var(--gf-py) * -3deg)) rotateY(calc(var(--gf-px) * 4deg));
+  transition: transform .9s var(--gf-ease);
+}
+
+.gf-shadow {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -6px;
+  height: 60px;
+  border-radius: 40px;
+  background: var(--folder-color-5);
+  filter: blur(22px);
+  transform: translateX(calc(var(--gf-px) * -8px));
+  transition: transform .9s var(--gf-ease), opacity .9s var(--gf-ease);
+}
+.gf-root[data-tone="dark"] .gf-shadow { background: var(--folder-color-6); }
+
+.gf-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--folder-color-7) 0%, var(--folder-color-8) 100%);
+}
+.gf-root[data-tone="dark"] .gf-back { background: linear-gradient(180deg, var(--folder-color-9) 0%, var(--folder-color-10) 100%); }
+.gf-art {
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  max-width: none;
+  object-fit: cover;
+  transform: translate(calc(var(--gf-px) * -7px), calc(var(--gf-py) * -6px)) scale(1.02);
+  transition: transform 1.1s var(--gf-ease), opacity 1.2s var(--gf-ease), filter 1.2s var(--gf-ease);
+}
+canvas.gf-art { opacity: 0; filter: blur(14px) saturate(.6); }
+canvas.gf-art[data-ready] { opacity: 1; filter: none; }
+.gf-back-sheen {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--folder-color-11) 0%, var(--folder-color-12) 22%),
+    radial-gradient(120% 80% at 80% 0%, var(--folder-color-13), var(--folder-color-12) 60%);
+  pointer-events: none;
+}
+
+.gf-rim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+}
+.gf-back-rim { width: 340px; height: 272px; }
+.gf-back-rim path { stroke: var(--folder-color-14); stroke-width: 1; }
+.gf-root[data-tone="dark"] .gf-back-rim path { stroke: var(--folder-color-13); }
+
+/* ---- files ---------------------------------------------------------------- */
+.gf-files {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  /* nothing hangs out of the bottom of the pocket, however tall the stack */
+  clip-path: inset(-400px -400px 10px -400px);
+}
+.gf-sheet-slot { display: contents; }
+.gf-sheet {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  left: 34px;
+  top: 96px;
+  width: 272px;
+  height: 184px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  background: linear-gradient(180deg, var(--folder-color-15) 0%, var(--folder-color-16) 100%);
+  box-shadow:
+    inset 0 1px 0 var(--folder-color-17),
+    0 0 0 .5px var(--folder-color-18),
+    0 10px 26px -8px var(--folder-color-19);
+  transform-origin: 50% 100%;
+  transform:
+    translate(calc(var(--gf-jx) + var(--gf-slot) * var(--gf-spread)), calc(var(--gf-lift) + var(--gf-depth) * var(--gf-stack) * -1))
+    rotate(calc(var(--gf-jr) + var(--gf-slot) * var(--gf-fan)));
+  transition:
+    transform .75s var(--gf-spring) calc(var(--gf-depth) * 40ms),
+    box-shadow .4s var(--gf-ease),
+    translate .9s var(--gf-ease),
+    opacity .9s var(--gf-ease);
+}
+.gf-root[data-tone="dark"] .gf-sheet { background: linear-gradient(180deg, var(--folder-color-20) 0%, var(--folder-color-21) 100%); box-shadow: inset 0 1px 0 var(--folder-color-22), 0 0 0 .5px var(--folder-color-23), 0 12px 28px -8px var(--folder-color-24); }
+.gf-sheet--art { background: var(--folder-color-25); }
+.gf-root[data-open] .gf-sheet:hover,
+.gf-root[data-open] .gf-sheet:focus-visible {
+  transform:
+    translate(calc(var(--gf-jx) + var(--gf-slot) * var(--gf-spread)), calc(var(--gf-lift) + var(--gf-depth) * var(--gf-stack) * -1 - 18px))
+    rotate(calc(var(--gf-slot) * var(--gf-fan) * .6));
+  box-shadow: inset 0 1px 0 var(--folder-color-17), 0 0 0 .5px var(--folder-color-18), 0 22px 40px -12px var(--folder-color-26);
+  transition-delay: 0s;
+}
+.gf-sheet:focus-visible { outline: 2px solid var(--folder-color-27); outline-offset: 2px; }
+.gf-sheet-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 272px;
+  height: 184px;
+  max-width: none;
+  object-fit: cover;
+  transition: opacity .9s var(--gf-ease), filter .9s var(--gf-ease);
+}
+canvas.gf-sheet-art { opacity: 0; filter: blur(10px); }
+canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
+.gf-sheet--art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--folder-color-28) 0%, var(--folder-color-29) 34%);
+  box-shadow: inset 0 0 0 1px var(--folder-color-30);
+  pointer-events: none;
+}
+.gf-sheet-head {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 11px;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  white-space: nowrap;
+}
+.gf-sheet-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+  font-weight: 560;
+  letter-spacing: 0;
+  color: var(--folder-color-31);
+}
+.gf-sheet-meta {
+  flex: none;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0;
+  color: var(--folder-color-32);
+}
+.gf-root[data-tone="dark"] .gf-sheet-name, .gf-sheet--art .gf-sheet-name { color: var(--folder-color-33); }
+.gf-root[data-tone="dark"] .gf-sheet-meta, .gf-sheet--art .gf-sheet-meta { color: var(--folder-color-34); }
+.gf-lines {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.gf-lines i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--folder-color-35);
+}
+.gf-lines i:first-child { height: 9px; margin-bottom: 4px; background: var(--folder-color-36); }
+.gf-root[data-tone="dark"] .gf-lines i { background: var(--folder-color-23); }
+.gf-root[data-tone="dark"] .gf-lines i:first-child { background: var(--folder-color-13); }
+
+.gf-sheet--drop { animation: gf-drop .85s var(--gf-ease) both; }
+@keyframes gf-drop {
+  0% { translate: 0 -190px; rotate: -9deg; opacity: 0; }
+  35% { opacity: 1; }
+  72% { translate: 0 10px; rotate: 1deg; }
+  100% { translate: 0 0; rotate: 0deg; opacity: 1; }
+}
+
+/* ---- front glass ----------------------------------------------------------- */
+.gf-front {
+  position: absolute;
+  left: 0;
+  top: 74px;
+  width: 340px;
+  height: 198px;
+  z-index: 10;
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  transform-origin: 50% 100%;
+  transform: perspective(760px) rotateX(var(--gf-hinge));
+  transition: transform .8s var(--gf-spring), translate 1s var(--gf-ease), opacity 1s var(--gf-ease);
+}
+.gf-front--bump { animation: gf-bump .7s var(--gf-ease) .38s both; }
+@keyframes gf-bump {
+  0% { scale: 1; }
+  35% { scale: 1.018 .975; }
+  70% { scale: .996 1.006; }
+  100% { scale: 1; }
+}
+.gf-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--folder-color-13) 0%, var(--folder-color-37) 42%, var(--folder-color-38) 100%);
+}
+.gf-root[data-tone="dark"] .gf-tint {
+  background: linear-gradient(180deg, var(--folder-color-39) 0%, var(--folder-color-40) 46%, var(--folder-color-41) 100%);
+}
+.gf-spec {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px 200px at calc(50% + var(--gf-px) * 46%) calc(30% + var(--gf-py) * 40%), var(--folder-color-37), var(--folder-color-12) 70%);
+  mix-blend-mode: soft-light;
+  opacity: .9;
+  transition: background-position .6s var(--gf-ease);
+  pointer-events: none;
+}
+.gf-root[data-tone="dark"] .gf-spec { mix-blend-mode: screen; opacity: .16; }
+.gf-front-rim { width: 340px; height: 198px; }
+.gf-front-rim path { stroke-width: 2.4; transition: stroke-width .3s var(--gf-ease); }
+.gf-root[data-tone="dark"] .gf-front-rim { opacity: .55; }
+
+.gf-hit {
+  all: unset;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+.gf-hit:focus-visible ~ .gf-label .gf-title { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.gf-front:has(.gf-hit:focus-visible) .gf-front-rim path { stroke-width: 5; }
+
+.gf-label {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 220px;
+  pointer-events: none;
+  color: var(--gf-ink);
+}
+.gf-root[data-place="bottom-left"] .gf-label { left: 28px; bottom: 32px; }
+.gf-root[data-place="top-left"] .gf-label { left: 28px; top: 34px; }
+.gf-root[data-place="top-right"] .gf-label { right: 32px; top: 52px; align-items: flex-start; }
+.gf-title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+.gf-meta {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--gf-ink-soft);
+  white-space: nowrap;
+  animation: gf-roll .5s var(--gf-ease) both;
+}
+@keyframes gf-roll {
+  from { opacity: 0; translate: 0 7px; filter: blur(3px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+/* ---- the key: + or ··· ------------------------------------------------------ */
+.gf-key {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  z-index: 12;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform .35s var(--gf-spring), box-shadow .35s var(--gf-ease), background .35s var(--gf-ease);
+}
+.gf-key:hover { transform: translateY(-2px); }
+.gf-key:active { transform: translateY(0) scale(.93); transition-duration: .12s; }
+.gf-key:focus-visible { outline: 2px solid var(--folder-color-27); outline-offset: 3px; }
+.gf-key--add {
+  color: var(--folder-color-42);
+  background: radial-gradient(120% 90% at 50% 0%, var(--folder-color-43) 0%, var(--folder-color-10) 55%, var(--folder-color-44) 100%);
+  box-shadow:
+    inset 0 1px 0 var(--folder-color-11),
+    inset 0 -3px 8px var(--folder-color-24),
+    0 0 0 1px var(--folder-color-45),
+    0 14px 22px -8px var(--folder-color-46),
+    0 3px 6px -2px var(--folder-color-47);
+}
+.gf-root[data-tone="dark"] .gf-key--add {
+  color: var(--folder-color-48);
+  background: radial-gradient(120% 90% at 50% 0%, var(--folder-color-15) 0%, var(--folder-color-49) 55%, var(--folder-color-50) 100%);
+  box-shadow: inset 0 1px 0 var(--folder-color-42), inset 0 -3px 8px var(--folder-color-51), 0 0 0 1px var(--folder-color-52), 0 14px 22px -8px var(--folder-color-24);
+}
+.gf-key--more {
+  color: var(--folder-color-48);
+  background: linear-gradient(180deg, var(--folder-color-53) 0%, var(--folder-color-54) 100%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 var(--folder-color-42),
+    inset 0 -2px 4px var(--folder-color-55),
+    0 0 0 1px var(--folder-color-56),
+    0 10px 18px -8px var(--folder-color-57);
+}
+.gf-root[data-tone="dark"] .gf-key--more {
+  color: var(--folder-color-3);
+  background: linear-gradient(180deg, var(--folder-color-13) 0%, var(--folder-color-58) 100%);
+  box-shadow: inset 0 1px 0 var(--folder-color-11), 0 0 0 1px var(--folder-color-59), 0 10px 18px -8px var(--folder-color-60);
+}
+.gf-key--more[aria-expanded="true"] { transform: scale(.96); }
+.gf-glyph { display: block; max-width: none; fill: none; stroke: currentColor; stroke-linecap: round; }
+.gf-glyph--plus { width: 26px; height: 26px; stroke-width: 1.6; animation: gf-turn .6s var(--gf-spring); }
+.gf-glyph--more { width: 30px; height: 12px; stroke-width: 1.7; }
+@keyframes gf-turn { from { rotate: -90deg; } to { rotate: 0deg; } }
+
+/* ---- menu ------------------------------------------------------------------- */
+.gf-menu {
+  position: absolute;
+  right: 22px;
+  bottom: 90px;
+  z-index: 20;
+  min-width: 176px;
+  padding: 6px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  background: var(--folder-color-61);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--folder-color-17), 0 0 0 .5px var(--folder-color-51), 0 24px 48px -16px var(--folder-color-62);
+  transform-origin: 100% 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(.94);
+  transition: opacity .2s var(--gf-ease), transform .32s var(--gf-spring), visibility 0s .32s;
+}
+.gf-menu[data-open] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.gf-root[data-tone="dark"] .gf-menu { background: var(--folder-color-63); box-shadow: inset 0 1px 0 var(--folder-color-59), 0 0 0 .5px var(--folder-color-59), 0 24px 48px -16px var(--folder-color-64); }
+.gf-menu-item {
+  all: unset;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 450;
+  color: var(--folder-color-31);
+  cursor: pointer;
+}
+.gf-root[data-tone="dark"] .gf-menu-item { color: var(--folder-color-65); }
+.gf-menu-item:hover, .gf-menu-item:focus-visible { background: var(--folder-color-66); }
+.gf-root[data-tone="dark"] .gf-menu-item:hover, .gf-root[data-tone="dark"] .gf-menu-item:focus-visible { background: var(--folder-color-67); }
+.gf-menu-item--danger { color: var(--folder-color-68); }
+.gf-root[data-tone="dark"] .gf-menu-item--danger { color: var(--folder-color-69); }
+
+/* ---- entrance: the folder assembles itself ---------------------------------- */
+.gf-root:not([data-entered]) .gf-back,
+.gf-root:not([data-entered]) .gf-back-rim { translate: 0 22px; opacity: 0; }
+.gf-root:not([data-entered]) .gf-sheet { translate: 0 -120px; opacity: 0; }
+.gf-root:not([data-entered]) .gf-front { translate: 0 46px; opacity: 0; }
+.gf-root:not([data-entered]) .gf-key { opacity: 0; scale: .6; }
+.gf-root:not([data-entered]) .gf-shadow { opacity: 0; }
+.gf-back, .gf-back-rim { transition: translate 1s var(--gf-ease), opacity .9s var(--gf-ease); }
+.gf-root[data-entered] .gf-sheet { transition-delay: calc(var(--gf-depth) * 40ms), 0s, calc(.18s + var(--gf-depth) * 90ms), calc(.18s + var(--gf-depth) * 90ms); }
+.gf-root[data-entered] .gf-front { transition-delay: 0s, .42s, .42s; }
+.gf-key { transition: transform .35s var(--gf-spring), box-shadow .35s var(--gf-ease), opacity .6s var(--gf-ease) .7s, scale .7s var(--gf-spring) .7s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-root *, .gf-root *::before, .gf-root *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+  .gf-tilt { transform: none; }
+}
+.mission-folder-card { min-width:0; position:relative; }
+.mission-folder-card:has(.gf-root[data-open]) { z-index:3; }
+.mission-folder-description { margin:12px 12px 0; min-height:34px; color:var(--muted-foreground); font-size:11px; line-height:1.6; }
+.mission-folder-details { display:flex; justify-content:space-between; gap:8px; align-items:center; margin:12px; font-size:10px; color:var(--muted-foreground); }
+.mission-folder-details > span { display:flex; align-items:center; gap:5px; }
+.mission-folder-details .level-badge { margin:0; }
+.mission-grid:has(.mission-folder-card) { gap:24px; padding-top:14px; }
+@media(max-width:600px) { .mission-grid:has(.mission-folder-card) { grid-template-columns:minmax(0,1fr); gap:24px; } .mission-folder-card { width:100%; max-width:340px; margin-inline:auto; } }

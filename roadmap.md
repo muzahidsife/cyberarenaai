@@ -1,4 +1,5 @@
 # CyberArena AI
+- [x] Redesign battleground mission cards with the supplied interactive glass folders and verify navigation
 - [x] Reference-inspired dashboard and navigation
 - [x] Four playable defense simulations
 - [x] Six safe terminal challenges and deterministic tests

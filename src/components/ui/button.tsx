@@ -9,6 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        glassObject: "",
         lime: "bg-accent text-accent-foreground hover:bg-accent/80 rounded-full",
         round: "bg-card text-foreground hover:bg-secondary rounded-full",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
