@@ -397,7 +397,7 @@ export default function ContributionSkyline({
 
   const [theme, setTheme] = React.useState<{ dark: boolean; swatches: string[]; accent: string }>(() => {
     const p = resolvePalette(palette, false)
-    return { dark: false, swatches: ["var(--skyline-palette-48)", ...p], accent: readNumber(p, 3) }
+    return { dark: false, swatches: ["var(--skyline-palette-48)", ...p], accent: p[3] ?? "var(--success)" }
   })
   const [, setWidth] = React.useState(0)
   const [active, setActive] = React.useState(-1)
@@ -789,7 +789,7 @@ export default function ContributionSkyline({
       for (let k = 0; k < 15; k++) {
         const d = readNumber(colGoal, k) - readNumber(col, k)
         if (Math.abs(d) > 0.4) {
-          col[k] += d * kc
+          col[k] = readNumber(col, k) + d * kc
           moving = true
         } else col[k] = readNumber(colGoal, k)
       }
