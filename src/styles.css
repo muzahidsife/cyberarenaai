@@ -792,3 +792,12 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
 .activity-note { font-size:12px; color:var(--muted-foreground); margin:16px 0; }
 .activity-back { margin-bottom:18px; }
 @media(max-width:600px) { .activity-skyline { padding:16px; }.skyline-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 14px; }.skyline-heading h2 { font-size:13px; }.skyline-tooltip { font-size:10px; padding:6px; }.skyline-stats strong { font-size:28px; } }
+
+.terminal-guide { padding-top:20px; font-size:12px; border-top:1px solid var(--border); margin-top:16px; }
+.terminal-guide ul { display:grid; gap:6px; margin-top:10px; }
+.terminal-guide button { display:flex; gap:10px; width:100%; text-align:left; padding:6px 8px; border-radius:10px; background:var(--muted); color:var(--foreground); }
+.terminal-guide button:hover { background:var(--accent); }
+.terminal-guide code { font-family:ui-monospace,monospace; color:var(--primary); min-width:110px; }
+.capture-preview { position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); }
+.capture-preview img { width:100%; max-height:160px; object-fit:cover; object-position:top; display:block; }
+.capture-preview button { position:absolute; top:6px; right:6px; padding:4px; border-radius:999px; background:var(--background); color:var(--foreground); }
