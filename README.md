@@ -14,7 +14,7 @@ A gamified web app that teaches cybersecurity through short, practical missions 
 - Responsive glass-style UI, SEO metadata on every page
 
 ## Demo login
-`demo@cyberarena.app` with the password you set in `database/seed.sql` (admin)
+Live demo: sign in with the demo login shown in the Vibe96 bar. For your own install, create `demo@cyberarena.app` in Supabase Auth with your own password, then run `database/seed.sql` (makes it an admin). No password ships with this project.
 
 ## Tech stack
 TanStack Start (React 19, TypeScript, Vite), Tailwind CSS v4, Supabase (Postgres, Auth, RLS).
@@ -26,7 +26,11 @@ See `docs/screenshots/`.
 See [HowToSetup.md](HowToSetup.md). Database scripts are in `database/`.
 
 ## Security
-Every table uses row-level security: learners read/write only their own progress; admin read access is granted through the `user_roles` table and `has_role()` function. AI keys stay server-side.
+- All user data goes through authenticated server functions with explicit guards (`src/lib/auth-guards.ts`); progress owners come from the verified session only.
+- `/admin` data requires `has_role(user,'admin')`, checked on the server.
+- Row-level security repeats the same rules in the database (own rows only; admins read all).
+- AI keys stay server-side, with per-user hourly limits.
+- Dependency notes: [DEPENDENCIES.md](DEPENDENCIES.md).
 
 ## License
 See [LICENSE-NOTE.md](LICENSE-NOTE.md).

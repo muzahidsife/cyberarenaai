@@ -1,12 +1,171 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowUpRight, ShieldCheck, Terminal, Trophy, Target, Flame, Check, ChevronRight, Zap, Clock, Medal } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { missions } from '@/lib/game-data';
-import { MissionCard } from '@/components/cyber/mission-card';
-import { useProgress } from '@/components/cyber/progress';
-import { GlobeCdn } from '@/components/ui/cobe-globe-cdn';
-import { useEffect, useState } from 'react';
-export const Route=createFileRoute('/')({head:()=>({meta:[{title:'CyberArena AI — Your defense starts here'},{name:'description',content:'Build real cybersecurity skills with safe hands-on defense simulations and ethical hacking challenges.'},{property:'og:title',content:'CyberArena AI — Your defense starts here'},{property:'og:description',content:'Your personal arena for hands-on cybersecurity learning.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Overview});
-function Overview(){const {records,user}=useProgress(); const count=records.length;const xp=records.reduce((sum,r)=>sum+r.score,0); const days=new Set(records.map(r=>r.completed_at.slice(0,10)));const weekdays=['M','T','W','T','F','S','S'];return <main><div className="page-heading"><div><h1>Good to see you, {user?.user_metadata?.['full_name']?.split(' ')[0]??'defender'} <span className="text-xl">✳</span></h1><p>A little practice today. A stronger defense tomorrow.</p></div><div className="sandbox-label"><span className="status-dot"/>Your sandbox is ready</div></div><div className="overview-grid"><div><section className="hero-band"><div className="hero-copy"><span className="eyebrow"><ShieldCheck size={11}/> YOUR CYBERSECURITY PLAYGROUND</span><h2>Your defense<br/>starts here.</h2><p>Real-world threats. Hands-on missions.<br/>Build the instincts that make a great defender.</p><Button asChild variant="lime" className="hero-cta h-auto"><Link to="/simulations/$id" params={{id:'network'}}>Start your first mission<span className="arrow-disc"><ArrowUpRight size={18}/></span></Link></Button><div className="hero-bottom"><span><ShieldCheck size={12}/>100% safe environment</span><span><Zap size={12}/>AI-guided learning</span></div></div><HeroGlobe/></section><div className="stats-row"><div className="stat-card"><span className="stat-icon"><Target size={20}/></span><div><strong>{String(count).padStart(2,'0')}<span className="text-sm text-muted-foreground"> / 10</span></strong><p>Missions completed</p></div></div><div className="stat-card"><span className="stat-icon"><Zap size={20}/></span><div><strong>{xp.toLocaleString()}</strong><p>Total XP earned</p></div></div><div className="stat-card"><span className="stat-icon"><Medal size={20}/></span><div><strong>{String(Math.min(4,records.filter(r=>missions.some(m=>m.id===r.mission_id)).length)).padStart(2,'0')}</strong><p>Badges unlocked</p></div></div></div></div><aside className="side-stack"><section className="streak-card"><div className="panel-top"><span>Your learning streak</span><Flame size={17} className="text-warning"/></div><div className="streak-number">{days.size}<small>{days.size===1?'active day':'active days'}</small></div><div className="week">{weekdays.map((day,i)=>{const today=new Date(); const monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7)+i);const checked=days.has(monday.toISOString().slice(0,10));return <div className="week-day" key={i}><span className={`day-disc ${checked?'checked':''}`}>{checked?<Check size={12}/>:day}</span><span>{day}</span></div>;})}</div><div className="streak-view-all"><Button variant="ghost" asChild><Link to="/activity">View all<ChevronRight size={12}/></Link></Button></div></section><section className="arena-teaser"><span className="eyebrow"><Terminal size={11}/> ETHICAL HACKING ARENA</span><h3>Think like a hacker.<br/>Act like a hero.</h3><p>Six challenges. One terminal.<br/>How far can you go?</p><Terminal className="terminal-glyph" size={62} strokeWidth={1.5}/><Button variant="ghost" asChild className="mini-link h-auto p-0"><Link to="/arena">Enter the arena<ArrowUpRight size={13}/></Link></Button></section></aside></div><section><div className="section-heading"><div><h2>Choose your battleground</h2><p>Four ways to put your defense skills to the test.</p></div><Button variant="ghost" asChild className="text-xs"><Link to="/simulations">Explore simulations<ChevronRight size={13}/></Link></Button></div><div className="mission-grid">{missions.map(m=><MissionCard key={m.id} mission={m}/>)}</div></section></main>;}
+import { useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, ShieldCheck, Terminal, ChevronRight, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { missions } from "@/lib/game-data";
+import { activeDays } from "@/lib/streak";
+import { MissionCard } from "@/components/cyber/mission-card";
+import { useProgress } from "@/components/cyber/progress";
+import { StatsRow } from "@/components/cyber/stats-row";
+import { StreakCard } from "@/components/cyber/streak-card";
+import { GlobeCdn } from "@/components/ui/cobe-globe-cdn";
 
-function HeroGlobe(){const [ready,setReady]=useState(false);useEffect(()=>setReady(true),[]);return <div className="hero-globe" aria-label="Interactive globe of defense nodes">{ready&&<GlobeCdn className="w-full max-w-[340px]"/>}</div>;}
+const TITLE = "CyberArena AI — Your defense starts here";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      {
+        name: "description",
+        content:
+          "Build real cybersecurity skills with safe hands-on defense simulations and ethical hacking challenges.",
+      },
+      { property: "og:title", content: TITLE },
+      {
+        property: "og:description",
+        content: "Your personal arena for hands-on cybersecurity learning.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Overview,
+});
+
+function Overview() {
+  const { records, user } = useProgress();
+  const xp = records.reduce((sum, r) => sum + r.score, 0);
+  const badges = Math.min(
+    4,
+    records.filter((r) => missions.some((m) => m.id === r.mission_id)).length,
+  );
+  const firstName = user?.user_metadata?.["full_name"]?.split(" ")[0] ?? "defender";
+
+  return (
+    <main>
+      <div className="page-heading">
+        <div>
+          <h1>
+            Good to see you, {firstName} <span className="text-xl">✳</span>
+          </h1>
+          <p>A little practice today. A stronger defense tomorrow.</p>
+        </div>
+        <div className="sandbox-label">
+          <span className="status-dot" />
+          Your sandbox is ready
+        </div>
+      </div>
+
+      <div className="overview-grid">
+        <div>
+          <HeroBand />
+          <StatsRow completed={records.length} xp={xp} badges={badges} />
+        </div>
+        <aside className="side-stack">
+          <StreakCard days={activeDays(records.map((r) => r.completed_at))} />
+          <ArenaTeaser />
+        </aside>
+      </div>
+
+      <section>
+        <div className="section-heading">
+          <div>
+            <h2>Choose your battleground</h2>
+            <p>Four ways to put your defense skills to the test.</p>
+          </div>
+          <Button variant="ghost" asChild className="text-xs">
+            <Link to="/simulations">
+              Explore simulations
+              <ChevronRight size={13} />
+            </Link>
+          </Button>
+        </div>
+        <div className="mission-grid">
+          {missions.map((m) => (
+            <MissionCard key={m.id} mission={m} />
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function HeroBand() {
+  return (
+    <section className="hero-band">
+      <div className="hero-copy">
+        <span className="eyebrow">
+          <ShieldCheck size={11} /> YOUR CYBERSECURITY PLAYGROUND
+        </span>
+        <h2>
+          Your defense
+          <br />
+          starts here.
+        </h2>
+        <p>
+          Real-world threats. Hands-on missions.
+          <br />
+          Build the instincts that make a great defender.
+        </p>
+        <Button asChild variant="lime" className="hero-cta h-auto">
+          <Link to="/simulations/$id" params={{ id: "network" }}>
+            Start your first mission
+            <span className="arrow-disc">
+              <ArrowUpRight size={18} />
+            </span>
+          </Link>
+        </Button>
+        <div className="hero-bottom">
+          <span>
+            <ShieldCheck size={12} />
+            100% safe environment
+          </span>
+          <span>
+            <Zap size={12} />
+            AI-guided learning
+          </span>
+        </div>
+      </div>
+      <HeroGlobe />
+    </section>
+  );
+}
+
+function ArenaTeaser() {
+  return (
+    <section className="arena-teaser">
+      <span className="eyebrow">
+        <Terminal size={11} /> ETHICAL HACKING ARENA
+      </span>
+      <h3>
+        Think like a hacker.
+        <br />
+        Act like a hero.
+      </h3>
+      <p>
+        Six challenges. One terminal.
+        <br />
+        How far can you go?
+      </p>
+      <Terminal className="terminal-glyph" size={62} strokeWidth={1.5} />
+      <Button variant="ghost" asChild className="mini-link h-auto p-0">
+        <Link to="/arena">
+          Enter the arena
+          <ArrowUpRight size={13} />
+        </Link>
+      </Button>
+    </section>
+  );
+}
+
+// The globe uses WebGL, so it renders only after hydration.
+function HeroGlobe() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return (
+    <div className="hero-globe" aria-label="Interactive globe of defense nodes">
+      {ready && <GlobeCdn className="w-full max-w-[340px]" />}
+    </div>
+  );
+}

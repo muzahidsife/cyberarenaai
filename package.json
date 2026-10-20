@@ -15,6 +15,7 @@
     "db:push": "drizzle-kit push",
     "db:migrate": "drizzle-kit migrate"
   },
+  "//overrides": "rolldown is pinned to 1.2.1 because the Vite 8 toolchain used by TanStack Start is tested against it; remove when Vite/TanStack release notes drop the requirement. See DEPENDENCIES.md.",
   "overrides": {
     "rolldown": "1.2.1"
   },
@@ -88,8 +89,8 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",
-    "drizzle-kit": "0.x",
-    "drizzle-orm": "0.x",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.1",
     "eslint-plugin-prettier": "^5.2.6",

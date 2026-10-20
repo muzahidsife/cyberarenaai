@@ -4,7 +4,9 @@
 - `src/routes/` — one file per page (TanStack file routes). `__root.tsx` is the shell.
 - `src/components/cyber/` — app UI (shell, progress context, coach, capture).
 - `src/components/ui/` — shadcn primitives and visual components (globe, skyline).
-- `src/lib/game-data.ts` — missions/challenges content; `*.functions.ts` — server functions.
+- `src/lib/game-data.ts` — missions/challenges content; `game-engine.ts` — sandbox commands and mission rules.
+- `src/lib/*.functions.ts` — server functions; each uses `requireSupabaseAuth` + `requireUser`/`requireAdmin` (`auth-guards.ts`).
+- `src/lib/progress-queries.ts` — shared progress queries; `env-config.ts` — central env access.
 - `database/` — schema.sql + seed.sql; `drizzle/migrations/` — incremental migrations.
 - `src/test/` — vitest tests.
 
