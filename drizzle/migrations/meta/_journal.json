@@ -29,6 +29,13 @@
       "when": 1792506172866,
       "tag": "0003_indexes_and_progress_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792506578272,
+      "tag": "0004_explicit_progress_policies",
+      "breakpoints": true
     }
   ]
 }
