@@ -7,4 +7,5 @@
 - [x] Signed-in saved progress and badges
 - [x] Optional server-only OpenAI coaching and local setup instructions
 - [x] Signed-in user dashboard at /dashboard
+- [x] Vibe96 sale package: demo login, admin roles, docs, database scripts, ZIP, demo script
 - [x] Verify gameplay, navigation, and screen layout
