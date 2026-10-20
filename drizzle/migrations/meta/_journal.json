@@ -15,6 +15,13 @@
       "when": 1792505106552,
       "tag": "0001_user_roles_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792505221875,
+      "tag": "0002_seed_demo_account",
+      "breakpoints": true
     }
   ]
 }
