@@ -14,7 +14,7 @@ A gamified web app that teaches cybersecurity through short, practical missions 
 - Responsive glass-style UI, SEO metadata on every page
 
 ## Demo login
-`demo@cyberarena.app` / `CyberDemo#2026` (admin)
+`demo@cyberarena.app` with the password you set in `database/seed.sql` (admin)
 
 ## Tech stack
 TanStack Start (React 19, TypeScript, Vite), Tailwind CSS v4, Supabase (Postgres, Auth, RLS).

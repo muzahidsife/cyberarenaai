@@ -21,4 +21,11 @@ as $$ select exists (select 1 from public.user_roles where user_id=_user_id and 
 create policy "Users read own roles" on public.user_roles for select to authenticated using (auth.uid() = user_id);
 create policy "Admins read all roles" on public.user_roles for select to authenticated using (public.has_role(auth.uid(),'admin'));
 create policy "Admins read all progress" on public.training_progress for select to authenticated using (public.has_role(auth.uid(),'admin'));
-create index if not exists training_progress_user_idx on public.training_progress(user_id);
+create index if not exists training_progress_user_idx on public.training_progress(user_id);-- Indexes for per-user and per-mission lookups. user_roles.user_id cascades on user deletion (see above).
+create index if not exists idx_user_roles_user_id on public.user_roles(user_id);
+create index if not exists idx_training_progress_mission_id on public.training_progress(mission_id);
+-- training_progress.user_id intentionally has no FK to auth.users (platform rule); this trigger gives the same cascade cleanup.
+create or replace function public.delete_user_progress() returns trigger language plpgsql security definer set search_path = public
+as $$ begin delete from public.training_progress where user_id = old.id; return old; end $$;
+drop trigger if exists on_auth_user_deleted_progress on auth.users;
+create trigger on_auth_user_deleted_progress after delete on auth.users for each row execute function public.delete_user_progress();

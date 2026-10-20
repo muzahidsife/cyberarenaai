@@ -2,16 +2,17 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { useState, type FormEvent } from 'react';
 import { KeyRound, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useProgress } from '@/components/cyber/progress';
+import { useAuth } from '@/components/cyber/auth-context';
 import { pageHead } from '@/lib/metadata';
 
-const DEMO_EMAIL = 'demo@cyberarena.app';
-const DEMO_PASSWORD = 'CyberDemo#2026';
+// Optional demo login comes from deployment config, never from source.
+const DEMO_EMAIL = import.meta.env['VITE_DEMO_EMAIL'] as string | undefined;
+const DEMO_PASSWORD = import.meta.env['VITE_DEMO_PASSWORD'] as string | undefined;
 
 export const Route = createFileRoute('/auth')({ head: () => pageHead('Sign in', 'Sign in to CyberArena AI to save your missions, XP and badges.'), component: AuthPage });
 
 function AuthPage() {
-  const { user, signIn, signInWithPassword } = useProgress();
+  const { user, signIn, signInWithPassword } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -21,7 +22,7 @@ function AuthPage() {
   return <main className="workspace"><section className="auth-card">
     <span className="eyebrow"><KeyRound size={12} /> SIGN IN</span>
     <h1>Welcome to CyberArena AI</h1>
-    <div className="auth-demo"><p><strong>Demo account</strong><br />{DEMO_EMAIL} · {DEMO_PASSWORD}</p><Button variant="ghost" type="button" onClick={() => { setEmail(DEMO_EMAIL); setPassword(DEMO_PASSWORD); }}>Fill demo login</Button></div>
+    {DEMO_EMAIL && DEMO_PASSWORD && <div className="auth-demo"><p><strong>Demo account</strong><br />{DEMO_EMAIL}</p><Button variant="ghost" type="button" onClick={() => { setEmail(DEMO_EMAIL); setPassword(DEMO_PASSWORD); }}>Fill demo login</Button></div>}
     <form onSubmit={submit} className="auth-form">
       <label>Email<input className="input-field" type="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>
       <label>Password<input className="input-field" type="password" required value={password} onChange={e => setPassword(e.target.value)} /></label>
