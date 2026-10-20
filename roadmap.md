@@ -6,4 +6,5 @@
 - [x] Six safe terminal challenges and deterministic tests
 - [x] Signed-in saved progress and badges
 - [x] Optional server-only OpenAI coaching and local setup instructions
+- [x] Signed-in user dashboard at /dashboard
 - [x] Verify gameplay, navigation, and screen layout
