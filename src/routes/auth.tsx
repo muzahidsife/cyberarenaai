@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { useProgress } from '@/components/cyber/progress';
 import { pageHead } from '@/lib/metadata';
 
-export const DEMO_EMAIL = 'demo@cyberarena.app';
-export const DEMO_PASSWORD = 'CyberDemo#2026';
+const DEMO_EMAIL = 'demo@cyberarena.app';
+const DEMO_PASSWORD = 'CyberDemo#2026';
 
 export const Route = createFileRoute('/auth')({ head: () => pageHead('Sign in', 'Sign in to CyberArena AI to save your missions, XP and badges.'), component: AuthPage });
 
