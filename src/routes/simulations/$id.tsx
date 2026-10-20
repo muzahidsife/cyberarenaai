@@ -1,7 +1,8 @@
 import {useEffect,useState} from 'react';
 import {createFileRoute,Link,notFound} from '@tanstack/react-router';
 import {CheckCircle2,Circle,ArrowLeft,RotateCcw,ShieldCheck,Activity} from 'lucide-react';
-import {missions,applyAction,type Mission} from '@/lib/game-data';
+import {missions,type Mission} from '@/lib/game-data';
+import {applyAction} from '@/lib/game-engine';
 import {Button} from '@/components/ui/button';
 import {Coach} from '@/components/cyber/coach';
 import {useProgress} from '@/components/cyber/progress';
