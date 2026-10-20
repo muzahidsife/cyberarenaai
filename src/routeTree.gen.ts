@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ActivityRouteImport } from './routes/activity'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ArenaIndexRouteImport } from './routes/arena/index'
 import { Route as ArenaIdRouteImport } from './routes/arena/$id'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const ActivityRoute = ActivityRouteImport.update({
   id: '/activity',
   path: '/activity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProgressRoute = ProgressRouteImport.update({
@@ -56,6 +62,7 @@ const SimulationsIdRoute = SimulationsIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/activity': typeof ActivityRoute
+  '/dashboard': typeof DashboardRoute
   '/progress': typeof ProgressRoute
   '/arena/$id': typeof ArenaIdRoute
   '/simulations/$id': typeof SimulationsIdRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/activity': typeof ActivityRoute
+  '/dashboard': typeof DashboardRoute
   '/progress': typeof ProgressRoute
   '/arena/$id': typeof ArenaIdRoute
   '/simulations/$id': typeof SimulationsIdRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/activity': typeof ActivityRoute
+  '/dashboard': typeof DashboardRoute
   '/progress': typeof ProgressRoute
   '/arena/$id': typeof ArenaIdRoute
   '/simulations/$id': typeof SimulationsIdRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/activity'
+    | '/dashboard'
     | '/progress'
     | '/arena/$id'
     | '/simulations/$id'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/activity'
+    | '/dashboard'
     | '/progress'
     | '/arena/$id'
     | '/simulations/$id'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/activity'
+    | '/dashboard'
     | '/progress'
     | '/arena/$id'
     | '/simulations/$id'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ActivityRoute: typeof ActivityRoute
+  DashboardRoute: typeof DashboardRoute
   ProgressRoute: typeof ProgressRoute
   ArenaIdRoute: typeof ArenaIdRoute
   SimulationsIdRoute: typeof SimulationsIdRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/activity'
       fullPath: '/activity'
       preLoaderRoute: typeof ActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/progress': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ActivityRoute: ActivityRoute,
+  DashboardRoute: DashboardRoute,
   ProgressRoute: ProgressRoute,
   ArenaIdRoute: ArenaIdRoute,
   SimulationsIdRoute: SimulationsIdRoute,
