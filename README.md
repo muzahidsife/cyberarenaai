@@ -1,43 +1,33 @@
 # CyberArena AI
 
-This project was built with [Lovable](https://lovable.dev).
+A gamified web app that teaches cybersecurity through short, practical missions instead of dry theory. Learners work through realistic attack scenarios in a safe sandbox, build defensive instincts, and track growth with XP, badges and learning streaks.
 
-## Local setup
+**Who it's for:** schools, bootcamps, training providers and companies running security-awareness programs.
 
-This project uses TanStack Start, React, TypeScript and Tailwind CSS (rather than Next.js, which this workspace does not support).
+## Features
+- 4 interactive defense simulations (network, account takeover, ransomware, web app)
+- 6 ethical-hacking terminal challenges in a fully virtual sandbox, with a command guide
+- XP, badges, learning streak and an interactive 3D activity skyline
+- Personal learner dashboard; email/password and Google sign-in
+- Role-protected admin learner overview (`/admin`)
+- Optional AI coach and "Capture & understand" screenshot help (works without AI too)
+- Responsive glass-style UI, SEO metadata on every page
 
-1. Install dependencies with `bun install`.
-2. Copy `.env.example` to `.env.local` and add your own `OPENAI_API_KEY` for optional coaching. Never commit that file. The model is configurable with server-only `OPENAI_MODEL`, default `gpt-4.1-mini`.
-3. Retain the generated Cloud configuration for Google sign-in and saved progress.
-4. Start with `bun run dev` and open the URL printed in the terminal.
-5. Run gameplay validation with `bunx vitest run src/test/game-engine.test.ts src/test/app-routing.test.tsx`.
+## Demo login
+`demo@cyberarena.app` / `CyberDemo#2026` (admin)
 
-Hosted secrets are kept in Lovable Cloud, not a committed environment file. Four simulations and six challenges work without AI access. Guest progress lasts for the current visit; Google sign-in saves results across visits. All terminal commands use a virtual filesystem; lab-only curl never makes real network requests.
+## Tech stack
+TanStack Start (React 19, TypeScript, Vite), Tailwind CSS v4, Supabase (Postgres, Auth, RLS).
 
-AI coaching is limited to 12 requests per signed-in user per hour per server process. This basic protection resets after process restarts and is not a distributed spending quota. Requests do not retry automatically; missing keys and provider errors leave built-in hints usable. OpenAI calls can incur charges on your OpenAI account.
+## Screenshots
+See `docs/screenshots/`.
 
-## Build with Lovable
+## Setup
+See [HowToSetup.md](HowToSetup.md). Database scripts are in `database/`.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Security
+Every table uses row-level security: learners read/write only their own progress; admin read access is granted through the `user_roles` table and `has_role()` function. AI keys stay server-side.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## License
+See [LICENSE-NOTE.md](LICENSE-NOTE.md).
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS

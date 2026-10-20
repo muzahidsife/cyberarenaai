@@ -17,3 +17,4 @@
 - Store signed-in progress in Cloud with owner-scoped RLS; unsigned guests keep in-memory progress only for their visit.
 - Optional OpenAI coaching uses an authenticated server function and server-held credentials; built-in hints never depend on AI availability.
 - Coaching has a basic process-local per-user hourly cap, not a distributed quota, because no standard backend limiter exists.
+- Admin and roles: admins are read-only via has_role() RLS policies; role rows are managed only by SQL/service role so users cannot self-promote.
