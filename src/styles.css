@@ -801,3 +801,5 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
 .capture-preview { position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); }
 .capture-preview img { width:100%; max-height:160px; object-fit:cover; object-position:top; display:block; }
 .capture-preview button { position:absolute; top:6px; right:6px; padding:4px; border-radius:999px; background:var(--background); color:var(--foreground); }
+.hero-globe { align-self:center; display:flex; align-items:center; justify-content:center; height:340px; padding:12px; }
+@media(max-width:600px){ .hero-globe { height:230px; padding:4px; } }
