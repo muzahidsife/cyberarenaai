@@ -813,3 +813,8 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
 .dashboard-row > span { flex:1; display:flex; flex-direction:column; font-size:13px; }
 .dashboard-row small { color:var(--muted-foreground); font-size:11px; }
 @media(max-width:700px){ .dashboard-stats{grid-template-columns:repeat(2,1fr);} .dashboard-grid{grid-template-columns:1fr;} }
+.auth-card { max-width:440px; margin:30px auto; background:var(--card); border-radius:24px; padding:28px; display:flex; flex-direction:column; gap:14px; }
+.auth-card h1 { font-size:24px; font-weight:600; }
+.auth-demo { display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--muted); border-radius:14px; padding:12px; font-size:12px; }
+.auth-form { display:flex; flex-direction:column; gap:10px; }
+.auth-form label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted-foreground); }

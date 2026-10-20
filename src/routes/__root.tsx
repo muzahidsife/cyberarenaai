@@ -110,6 +110,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Scripts />
+        <script src="https://vibe96.com/js/v96-demo.js" defer></script>
       </body>
     </html>
   );
