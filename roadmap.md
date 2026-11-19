@@ -1,4 +1,5 @@
 # CyberArena AI
+- [x] Redesign My Progress with real-data summaries, skill coverage, achievements and filterable mission results
 - [x] Add View all to the unchanged streak card and display the supplied skyline using actual learning progress
 - [x] Redesign battleground mission cards with the supplied interactive glass folders and verify navigation
 - [x] Reference-inspired dashboard and navigation

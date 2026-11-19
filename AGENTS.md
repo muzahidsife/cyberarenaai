@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture
+- Keep My Progress presentation in focused summary and achievement components using existing completion records, so visual enhancements never invent activity or change scoring.
 - Display learning activity from existing completion records on its own file route; never substitute generated sample activity for real user progress.
 - Reuse the themed glass-folder UI for mission selection; keep its artwork browser-painted and its styling in the global design system so SSR and page themes stay consistent.
 - Use TanStack Start file routes for every screen and a shared root CyberShell so training progress survives navigation.
