@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useProgress } from "@/components/cyber/progress";
 import { ProgressOverview, ProgressSkills } from "@/components/cyber/progress-overview";
+import { ProgressCertificate } from "@/components/cyber/progress-certificate";
 import { ProgressAchievements } from "@/components/cyber/progress-achievements";
 import { missions, challenges } from "@/lib/game-data";
 import { pageHead } from "@/lib/metadata";
@@ -110,6 +111,7 @@ function MyProgress() {
         detail={`${badgeCount} OF ${missions.length} EARNED`}
       />
       <ProgressAchievements completedIds={done} />
+      <ProgressCertificate records={records} user={user} />
       <section className="progress-record-section" aria-labelledby="mission-record-heading">
         <div className="section-heading">
           <div>
