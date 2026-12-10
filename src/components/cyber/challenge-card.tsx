@@ -15,7 +15,7 @@ export function ChallengeCard({
   return (
     <article className="challenge-card">
       <div className="panel-top">
-        <span className="text-primary font-display text-2xl">0{index + 1}</span>
+        <span className="text-primary font-display text-2xl">{String(index + 1).padStart(2, "0")}</span>
         {isDone ? (
           <CheckCircle2 className="text-success" />
         ) : (

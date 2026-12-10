@@ -22,6 +22,23 @@ describe("Defense simulations", () => {
 });
 describe("Safe terminal", () => {
   const first = challenges[0];
+  it("keeps six challenges in each requested level", () => {
+    expect(challenges).toHaveLength(12);
+    expect(challenges.slice(0, 6).map((challenge) => challenge.level)).toEqual([1, 1, 1, 1, 1, 1]);
+    expect(challenges.slice(6, 12).map((challenge) => challenge.level)).toEqual([2, 2, 2, 2, 2, 2]);
+    expect(challenges[5]?.id).toBe("headers");
+    expect(challenges[6]?.id).toBe("incident-correlation");
+    expect(challenges[11]?.id).toBe("mailbox-audit");
+  });
+  it("keeps every advanced answer in the isolated training files", () => {
+    for (const challenge of challenges.filter((item) => item.level === 2)) {
+      expect(
+        Object.values(challenge.files).some((file) =>
+          file.toLowerCase().includes(challenge.answer.toLowerCase()),
+        ),
+      ).toBe(true);
+    }
+  });
   it("normalizes paths inside virtual root", () => {
     expect(resolvePath("/", "../../etc")).toBe("/etc");
   });

@@ -15,6 +15,7 @@
 - Reuse the themed glass-folder UI for mission selection; keep its artwork browser-painted and its styling in the global design system so SSR and page themes stay consistent.
 - Use TanStack Start file routes for every screen and a shared root CyberShell so training progress survives navigation.
 - Keep deterministic training content and sandbox-only command parsing in a browser-safe game engine; no terminal command reaches the host or an external network.
+- Store each Arena challenge's level in its content record; maintain six ordered challenges per level so numbered ranges stay consistent across selection and play views.
 - Signed-in progress reads/writes go through authenticated server functions that take the owner from the verified session, backed by owner-scoped RLS; guests keep in-memory progress only for their visit.
 - Every server function touching user data or paid APIs calls requireUser/requireAdmin from src/lib/auth-guards.ts after requireSupabaseAuth, so guards are explicit and testable.
 - No passwords in the repository; demo users are created in auth and seeds only assign roles/sample rows.

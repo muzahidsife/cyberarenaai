@@ -231,6 +231,7 @@ export const missions: Mission[] = [
 ];
 export type Challenge = {
   id: string;
+  level: 1 | 2;
   title: string;
   topic: string;
   description: string;
@@ -243,6 +244,7 @@ export type Challenge = {
 export const challenges: Challenge[] = [
   {
     id: "first-steps",
+    level: 1,
     title: "Your first foothold",
     topic: "Terminal navigation",
     description: "Every investigation starts with finding your way.",
@@ -262,6 +264,7 @@ export const challenges: Challenge[] = [
   },
   {
     id: "hidden-flag",
+    level: 1,
     title: "Hidden in plain sight",
     topic: "Hidden files",
     description: "The most useful clue isn’t always visible.",
@@ -281,6 +284,7 @@ export const challenges: Challenge[] = [
   },
   {
     id: "log-trail",
+    level: 1,
     title: "Follow the log trail",
     topic: "Log investigation",
     description: "A thousand events. One suspicious connection.",
@@ -302,6 +306,7 @@ export const challenges: Challenge[] = [
   },
   {
     id: "cipher",
+    level: 1,
     title: "Crack the simple cipher",
     topic: "Cryptography",
     description: "Decode a message from an intercepted note.",
@@ -322,6 +327,7 @@ export const challenges: Challenge[] = [
   },
   {
     id: "robots",
+    level: 1,
     title: "The forgotten endpoint",
     topic: "Web reconnaissance",
     description: "Read what a lab website leaves behind.",
@@ -344,6 +350,7 @@ export const challenges: Challenge[] = [
   },
   {
     id: "headers",
+    level: 1,
     title: "A missing line of defense",
     topic: "Web security headers",
     description: "A tiny header can make a big difference.",
@@ -362,5 +369,143 @@ export const challenges: Challenge[] = [
     ],
     explanation:
       "Content-Security-Policy can constrain where scripts load from. It complements, rather than replaces, safe output encoding.",
+  },
+  {
+    id: "incident-correlation",
+    level: 2,
+    title: "Follow the incident timeline",
+    topic: "Incident response",
+    description: "Correlate authentication events to identify a suspicious session.",
+    objective:
+      "Review the case notes and simulated authentication log. Submit the IP tied to the suspicious successful login.",
+    answer: "198.51.100.42",
+    files: {
+      "/home/analyst/case-notes.txt":
+        "Case IR-204: Review the authentication timeline for analyst nina. A successful login after repeated failures needs investigation.",
+      "/var/log/auth.log":
+        "22:03 FAILED user=nina ip=192.0.2.44\n22:06 FAILED user=nina ip=198.51.100.42\n22:08 SUCCESS user=nina ip=198.51.100.42 status=suspicious\n22:11 SUCCESS user=lee ip=192.0.2.51 status=trusted",
+    },
+    hints: [
+      "Read the case notes, then inspect the authentication log.",
+      "Compare the failed attempts with the later suspicious success for nina.",
+      "Use grep suspicious /var/log/auth.log to isolate the relevant event.",
+    ],
+    explanation:
+      "A timeline helps distinguish ordinary access from a suspicious session. Correlate identity, result, and source address before containment; these addresses are documentation-only examples.",
+  },
+  {
+    id: "header-audit",
+    level: 2,
+    title: "Harden the training site",
+    topic: "Web defense",
+    description: "Audit a simulated response and spot a missing browser safeguard.",
+    objective:
+      "Inspect the simulated response headers and submit the missing policy that restricts allowed script sources.",
+    answer: "content-security-policy",
+    files: {
+      "/home/analyst/reviews/header-check.txt":
+        "Review target: https://lab.local\nCheck the response headers for browser-side protections. Do not contact any other host.",
+      "/web/index":
+        "HTTP/1.1 200 OK\nContent-Type: text/html\nX-Content-Type-Options: nosniff\nStrict-Transport-Security: max-age=31536000\nAudit note: Content-Security-Policy is missing",
+    },
+    hints: [
+      "Use curl -I https://lab.local to read the simulated response.",
+      "The response already lists content type and transport protections.",
+      "Submit the standard policy name abbreviated CSP.",
+    ],
+    explanation:
+      "A Content-Security-Policy can limit trusted script sources. It should be designed and tested for the application rather than copied blindly.",
+  },
+  {
+    id: "code-review",
+    level: 2,
+    title: "Review the search endpoint",
+    topic: "Secure code review",
+    description: "Choose a safe way to keep user input separate from database instructions.",
+    objective:
+      "Read the simulated review notes and submit the query pattern that safely handles user input.",
+    answer: "parameterized query",
+    files: {
+      "/home/analyst/reviews/search-route.txt":
+        "Review finding: the search handler joins a user-supplied term into a query string.\nRequired remediation: use a parameterized query with a bound value.\nVerification: confirm the input is treated only as data.",
+      "/home/analyst/reviews/checklist.txt":
+        "Secure review checklist\n1. Identify untrusted input.\n2. Trace the data flow.\n3. Prefer parameterized queries over string concatenation.",
+    },
+    hints: [
+      "Read the search-route review and the checklist.",
+      "The fix should separate the query structure from the submitted value.",
+      "Submit the two-word safe query pattern named in the notes.",
+    ],
+    explanation:
+      "Parameterized queries keep input values separate from SQL instructions. The challenge reviews a written scenario only; no database or live endpoint is involved.",
+  },
+  {
+    id: "cloud-config",
+    level: 2,
+    title: "Lock down the storage policy",
+    topic: "Configuration review",
+    description: "Find the overly broad permission in a fictional storage policy.",
+    objective:
+      "Inspect the policy review and submit the public permission that must be removed.",
+    answer: "public read",
+    files: {
+      "/home/analyst/cases/storage-policy.txt":
+        "Bucket: training-archive\nCurrent access: public read\nApproved access: named training service account only\nReview action: remove the public read grant and verify access is private.",
+      "/home/analyst/cases/change-record.txt":
+        "Change CHG-318\nOwner: platform team\nValidation: confirm anonymous visitors cannot list or retrieve stored files.",
+    },
+    hints: [
+      "Read the storage policy and its change record.",
+      "Compare current access with the approved service-account-only access.",
+      "Submit the two-word permission marked for removal.",
+    ],
+    explanation:
+      "Least privilege means granting access only to the intended identity. This is a fictional policy review and makes no cloud requests.",
+  },
+  {
+    id: "recovery-check",
+    level: 2,
+    title: "Verify the clean restore",
+    topic: "Recovery assurance",
+    description: "Use a simulated verification report to select a trusted recovery point.",
+    objective:
+      "Read the recovery notes and submit the snapshot label whose integrity checks passed.",
+    answer: "snapshot-04",
+    files: {
+      "/home/analyst/recovery/verification.txt":
+        "Snapshot-03: integrity check failed; do not restore.\nSnapshot-04: offline copy; integrity checks passed; approved for recovery.\nSnapshot-05: still under review.",
+      "/home/analyst/recovery/runbook.txt":
+        "Recovery order: contain the incident, validate a clean offline copy, restore the approved snapshot, then verify services.",
+    },
+    hints: [
+      "Read the verification report and recovery runbook.",
+      "Choose the offline snapshot with passed integrity checks and recovery approval.",
+      "Submit its snapshot label exactly as written.",
+    ],
+    explanation:
+      "A safe recovery point should be isolated, integrity-checked, and explicitly approved. The scenario only reads static training files.",
+  },
+  {
+    id: "mailbox-audit",
+    level: 2,
+    title: "Trace a suspicious mailbox rule",
+    topic: "Account investigation",
+    description: "Compare an audit trail with approved settings to find unauthorized forwarding.",
+    objective:
+      "Inspect the simulated mail audit and approved rules. Submit the ID of the unauthorized forwarding rule.",
+    answer: "rule-17",
+    files: {
+      "/home/analyst/cases/approved-mail-rules.txt":
+        "Approved rules for account alex: rule-02 (label receipts). No external forwarding rules are approved.",
+      "/var/log/mail/audit.log":
+        "14:20 UPDATE rule-02 action=label source=admin-console\n14:26 ADD rule-17 action=forward destination=external status=unapproved\n14:30 REVIEW rule-17 status=flagged",
+    },
+    hints: [
+      "Read the approved rules and the simulated audit log.",
+      "Look for an added forwarding rule that is not on the approved list.",
+      "Submit the rule ID shown beside the unapproved action.",
+    ],
+    explanation:
+      "Comparing audit events with approved settings can reveal unauthorized forwarding. In a real incident, revoke the rule through authorized account controls and preserve the audit evidence.",
   },
 ];

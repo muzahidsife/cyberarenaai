@@ -82,7 +82,9 @@ function Lab({ challenge }: { challenge: Challenge }) {
             </Link>
           </Button>
           <h1>{challenge.title}</h1>
-          <span className="eyebrow">{challenge.topic} · Beginner</span>
+          <span className="eyebrow">
+            LEVEL {challenge.level} · {challenge.level === 1 ? "BEGINNER" : "ADVANCED"} · {challenge.topic}
+          </span>
         </div>
         <Button variant="round" size="icon" aria-label="Restart challenge" onClick={reset}>
           <RotateCcw />

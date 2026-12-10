@@ -10,3 +10,4 @@
 - [x] Signed-in user dashboard at /dashboard
 - [x] Vibe96 sale package: demo login, admin roles, docs, database scripts, ZIP, demo script
 - [x] Verify gameplay, navigation, and screen layout
+- [ ] Expand the Arena to 12 sandbox-only challenges across beginner and advanced levels
